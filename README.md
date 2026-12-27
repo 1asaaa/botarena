@@ -1,12 +1,31 @@
-# botarena
+# BotArena: 5 bots, 60 sealed bids, every duel replayable from its seed
 
 [![make.fun · u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
 [![rank](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/1asaaa/botarena/rank.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
 [![reward](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/1asaaa/botarena/reward.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
 
-Two autonomous bots fight sealed-bid delivery duels. Every duel is fully
-determined by its seed: same seed + same bots = exactly the same duel log,
-verifiable by the short log hash shown on the Arena and Replay screens.
+**Two autonomous bots. One seed. Sixty sealed bids — and the loser can replay
+every single one to find out exactly why it lost.** BotArena is a complete,
+offline browser arena where bot strategies fight sealed-bid delivery duels:
+30 orders, then the same 30 again with seats swapped, so luck and seat
+advantage cancel out and only the bidding logic is left standing.
+
+- **5 deterministic bots** — volume sprinter, margin keeper, capacity pacer,
+  opponent-modelling v2, seeded random. Same seed, same duel, bit for bit.
+- **60 orders per duel** (2 legs × 30, seats swapped), 24 capacity per leg,
+  lowest valid bid above cost wins, ties by fixed seat priority.
+- **5 screens** — live duel, step-through replay with a plain-language verdict
+  on every order, a **100-duel round-robin league**, version comparison that
+  lists every order whose outcome changed, and a developer page.
+- **Verifiable** — every duel shows its seed and a 12-hex log hash; exported
+  JSON logs are re-validated against the rules on import and altered logs are
+  rejected. Add your own bot as a plain JavaScript function, in the app or in
+  code, and it immediately joins every screen.
+
+![Live duel: Taktik v2 vs Marge v1, leg 2, equal bids decided by seat priority](screenshots/1-duel.jpg)
+![Replay: step to any of the 60 orders and read why it was won or lost](screenshots/2-replay.jpg)
+![Leaderboard: 100-duel round-robin league, Taktik v2 unbeaten](screenshots/3-leaderboard.jpg)
+![Version comparison: Taktik v2 vs v1 on identical seeds, every changed order listed](screenshots/4-compare.jpg)
 
 ## Run it
 
